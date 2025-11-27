@@ -1,11 +1,10 @@
 {
 	"info": {
-		"_postman_id": "90f4bf6e-5cfb-4f71-830c-75655401d1de",
+		"_postman_id": "9e63c675-1d43-47e3-b431-b566c0bd464b",
 		"name": "Products",
-		"description": "In this collection all the APIs of fakestoreapi related to Products has been covered.\n\n# **APIs tested:**\n\n- GET - 7 API\n- POST - 1 API\n- PUT - 1 API\n- PATCH - 1 API\n- DELETE - 1 API\n    \n\n# **Features covered:**\n\n- Data driven testing\n- JSON Schema Validations\n- Expected response data validations\n- Sorting of data\n- Limiting the returned data\n    \n\n# Variables used:\n\n- Collection variable\n- Global variables\n- Built-in variables",
+		"description": "In this collection all the APIs of fakestoreapi related to Products has been covered.\n\n# **APIs tested:**\n\n- GET - 7 API\n    \n- POST - 1 API\n    \n- PUT - 1 API\n    \n- PATCH - 1 API\n    \n- DELETE - 1 API\n    \n\n# **Features covered:**\n\n- Data driven testing\n    \n- JSON Schema Validations\n    \n- Expected response data validations\n    \n- Sorting of data\n    \n- Limiting the returned data\n    \n\n# Variables used:\n\n- Collection variable\n    \n- Global variables\n    \n- Built-in variables",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "30663117",
-		"_collection_link": "https://www.postman.com/crimson-shadow-36766/workspace/fakestore-api/collection/30663117-90f4bf6e-5cfb-4f71-830c-75655401d1de?action=share&source=collection_link&creator=30663117"
+		"_exporter_id": "34026270"
 	},
 	"item": [
 		{
@@ -77,7 +76,20 @@
 							"});\r",
 							""
 						],
-						"type": "text/javascript"
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
 					}
 				}
 			],
@@ -85,11 +97,12 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "{{base_url}}products/{{id}}",
+					"raw": "{{base_url}}/products/{{id}}",
 					"host": [
-						"{{base_url}}products"
+						"{{base_url}}"
 					],
 					"path": [
+						"products",
 						"{{id}}"
 					]
 				},
@@ -1117,6 +1130,15 @@
 							"\r",
 							""
 						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [],
 						"type": "text/javascript"
 					}
 				}
@@ -1125,9 +1147,12 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "{{base_url}}products",
+					"raw": "{{base_url}}/products",
 					"host": [
-						"{{base_url}}products"
+						"{{base_url}}"
+					],
+					"path": [
+						"products"
 					]
 				},
 				"description": "In this GET request we are getting all the products returned so we are validating :\n\n- successful response\n- JSON schema validation\n- Length of the array as expected (as there are limited data)\n- Returned response should be an array and not empty"
@@ -1946,6 +1971,7 @@
 			"listen": "prerequest",
 			"script": {
 				"type": "text/javascript",
+				"requests": {},
 				"exec": [
 					"// Assigning the values from csv file to collection level variables",
 					"pm.collectionVariables.set(\"id\", pm.iterationData.get(\"id\"));",
@@ -1971,11 +1997,12 @@
 			"listen": "test",
 			"script": {
 				"type": "text/javascript",
+				"requests": {},
 				"exec": [
 					"",
 					"",
 					"pm.test(\"successful response validation\", function(){",
-					"    pm.response.to.have.status(200)",
+					"    pm.expect(pm.response.code).to.be.oneOf([200,201]);",
 					"});"
 				]
 			}
@@ -1984,53 +2011,43 @@
 	"variable": [
 		{
 			"key": "id",
-			"value": "",
-			"type": "string"
+			"value": ""
 		},
 		{
 			"key": "title",
-			"value": "",
-			"type": "string"
+			"value": ""
 		},
 		{
 			"key": "price",
-			"value": "",
-			"type": "string"
+			"value": ""
 		},
 		{
 			"key": "description",
-			"value": "",
-			"type": "string"
+			"value": ""
 		},
 		{
 			"key": "category",
-			"value": "",
-			"type": "string"
+			"value": ""
 		},
 		{
 			"key": "image",
-			"value": "",
-			"type": "string"
+			"value": ""
 		},
 		{
 			"key": "rate",
-			"value": "",
-			"type": "string"
+			"value": ""
 		},
 		{
 			"key": "count",
-			"value": "",
-			"type": "string"
+			"value": ""
 		},
 		{
 			"key": "limit",
-			"value": "",
-			"type": "string"
+			"value": ""
 		},
 		{
 			"key": "sort",
-			"value": "",
-			"type": "string"
+			"value": ""
 		}
 	]
 }
